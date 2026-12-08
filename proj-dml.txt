@@ -1,140 +1,64 @@
-SQL> disconnect
-Disconnected from Oracle Database 21c Express Edition Release 21.0.0.0.0 - Production
-Version 21.3.0.0.0
-SQL> CREATE USER C##FARHAT IDENTIFIED BY DBMS123;
-SP2-0640: Not connected
-SQL> CONNECT SYSTEM
-Connected.
-SQL> CREATE USER C##FARHAT IDENTIFIED BY DBMS123;
+ --insert into users table
+ 
+ INSERT INTO USERS VALUES (1, 'Rahim Ahmed', 'Dhanmondi, Dhaka', '01712345678', 1205, 'Bangladesh', 'Dhaka');
+ INSERT INTO USERS VALUES (2, 'Karim Hasan', 'Uttara, Dhaka', '01812345678', 1230, 'Bangladesh', 'Dhaka');
+ INSERT INTO USERS VALUES (3, 'Nusrat Jahan', 'Mirpur, Dhaka', '01912345678', 1216, 'Bangladesh', 'Dhaka');
+ INSERT INTO USERS VALUES (4, 'Sadia Islam', 'Agrabad, Chittagong', '01612345678', 4100, 'Bangladesh', 'Chittagong');
+ INSERT INTO USERS VALUES (5, 'Tanvir Hossain', 'Zindabazar, Sylhet', '01512345678', 3100, 'Bangladesh', 'Sylhet');
+ INSERT INTO USERS VALUES (6, 'Mehedi Hasan', 'Sonadanga, Khulna', '01798765432', 9100, 'Bangladesh', 'Khulna');
+ INSERT INTO USERS VALUES (7, 'Ayesha Rahman', 'Rajpara, Rajshahi', '01898765432', 6000, 'Bangladesh', 'Rajshahi');
+ INSERT INTO USERS VALUES (8, 'Fahim Chowdhury', 'Kotwali, Barisal', '01998765432', 8200, 'Bangladesh', 'Barisal');
+ INSERT INTO USERS VALUES (9, 'Samira Akter', 'Gulshan, Dhaka', '01698765432', 1212, 'Bangladesh', 'Dhaka');
+ INSERT INTO USERS VALUES (10, 'Arif Mahmud', 'Banani, Dhaka', '01598765432', 1213, 'Bangladesh', 'Dhaka');
 
-User created.
+--insert into product table
 
-SQL> GRANT ALL PRIVILEGES TO C##FARHAT;
+ INSERT INTO PRODUCT VALUES (1, 'Laptop', 65000, 15);
+ INSERT INTO PRODUCT VALUES (2, 'Smartphone', 25000, 30);
+ INSERT INTO PRODUCT VALUES (3, 'Headphones', 2500, 50);
+ INSERT INTO PRODUCT VALUES (4, 'Keyboard', 1500, 40);
+ INSERT INTO PRODUCT VALUES (5, 'Mouse', 800, 60);
+ INSERT INTO PRODUCT VALUES (6, 'Monitor', 18000, 20);
+ INSERT INTO PRODUCT VALUES (7, 'Smart Watch', 4500, 25);
+ INSERT INTO PRODUCT VALUES (8, 'Bluetooth Speaker', 3000, 35);
+ INSERT INTO PRODUCT VALUES (9, 'Power Bank', 1800, 45);
+ INSERT INTO PRODUCT VALUES (10, 'USB Flash Drive', 700, 100);
 
-Grant succeeded.
+ --insert into order table
 
-SQL> DISCONNECT
-Disconnected from Oracle Database 21c Express Edition Release 21.0.0.0.0 - Production
-Version 21.3.0.0.0
-SQL> CREATE TABLE USER (
-  2  USER_ID NUMBER(30),
-  3  USER_NAME VARCHAR2(80),
-  4  ADDRESS VARCHAR2(90),
-  5  PHONE VARCHAR2(80),
-  6  POSTAL_CODE NUMBER(30),
-  7  COUNTRY VARCHAR2(50),
-  8  CITY VARCHAR2(50),
-  9  PRIMARY KEY (USER_ID));
-SP2-0640: Not connected
-SQL> CONNECT SYSTEM
-Connected.
-SQL> CREATE TABLE USER (
-  2  USER_ID NUMBER(30),
-  3  USER_NAME VARCHAR2(80),
-  4  ADDRESS VARCHAR2(90),
-  5  PHONE VARCHAR2(80),
-  6  POSTAL_CODE NUMBER(30),
-  7  COUNTRY VARCHAR2(50),
-  8  CITY VARCHAR2(50),
-  9  PRIMARY KEY (USER_ID));
-CREATE TABLE USER (
-             *
-ERROR at line 1:
-ORA-00903: invalid table name 
+ INSERT INTO ORDERS VALUES (1, 1, TO_DATE('2026-11-01','YYYY-MM-DD'), TO_DATE('2026-11-05','YYYY-MM-DD'), 'DELIVERED');
+ INSERT INTO ORDERS VALUES (2, 2, TO_DATE('2026-11-02','YYYY-MM-DD'), TO_DATE('2026-11-07','YYYY-MM-DD'), 'DELIVERED');
+ INSERT INTO ORDERS VALUES (3, 3, TO_DATE('2026-11-05','YYYY-MM-DD'), TO_DATE('2026-11-10','YYYY-MM-DD'), 'SHIPPING');
+ INSERT INTO ORDERS VALUES (4, 4, TO_DATE('2026-11-06','YYYY-MM-DD'), TO_DATE('2026-11-12','YYYY-MM-DD'), 'PENDING');
+ INSERT INTO ORDERS VALUES (5, 5, TO_DATE('2026-11-08','YYYY-MM-DD'), TO_DATE('2026-11-13','YYYY-MM-DD'), 'SHIPPING');
+ INSERT INTO ORDERS VALUES (6, 6, TO_DATE('2026-11-09','YYYY-MM-DD'), TO_DATE('2026-11-14','YYYY-MM-DD'), 'PENDING');
+ INSERT INTO ORDERS VALUES (7, 7, TO_DATE('2026-11-10','YYYY-MM-DD'), TO_DATE('2026-11-15','YYYY-MM-DD'), 'SHIPPING');
+ INSERT INTO ORDERS VALUES (8, 8, TO_DATE('2026-11-12','YYYY-MM-DD'), TO_DATE('2026-11-17','YYYY-MM-DD'), 'PENDING');
+ INSERT INTO ORDERS VALUES (9, 9, TO_DATE('2026-11-14','YYYY-MM-DD'), TO_DATE('2026-11-19','YYYY-MM-DD'), 'PENDING');
+ INSERT INTO ORDERS VALUES (10, 10, TO_DATE('2026-11-15','YYYY-MM-DD'), TO_DATE('2026-11-20','YYYY-MM-DD'), 'DELIVERED');
+
+--insert into product table
+
+ INSERT INTO ORDER_ITEMS VALUES (1, 1, 1, 1, 65000);
+ INSERT INTO ORDER_ITEMS VALUES (2, 2, 2, 1, 25000);
+ INSERT INTO ORDER_ITEMS VALUES (3, 3, 3, 2, 5000);
+ INSERT INTO ORDER_ITEMS VALUES (4, 4, 4, 2, 3000);
+ INSERT INTO ORDER_ITEMS VALUES (5, 5, 5, 3, 2400);
+ INSERT INTO ORDER_ITEMS VALUES (6, 6, 6, 1, 18000);
+ INSERT INTO ORDER_ITEMS VALUES (7, 7, 7, 2, 9000);
+ INSERT INTO ORDER_ITEMS VALUES (8, 8, 8, 1, 3000);
+ INSERT INTO ORDER_ITEMS VALUES (9, 9, 9, 2, 3600);
+ INSERT INTO ORDER_ITEMS VALUES (10, 10, 10, 5, 3500);
 
 
-SQL> CREATE TABLE USERS (
-  2  USER_ID NUMBER(30),
-  3  USER_NAME VARCHAR2(80),
-  4  ADDRESS VARCHAR2(90),
-  5  PHONE VARCHAR2(80),
-  6  POSTAL_CODE NUMBER(30),
-  7  
-SQL> 
-SQL> CONNECT C##FARHAT;
-Connected.
-SQL> CREATE TABLE USERS (
-  2  USER_ID NUMBER(30),
-  3  USER_NAME VARCHAR2(80),
-  4  ADDRESS VARCHAR2(90),
-  5  PHONE VARCHAR2(80),
-  6  POSTAL_CODE NUMBER(30),
-  7  COUNTRY VARCHAR2(50),
-  8  CITY VARCHAR2(50),
-  9  PRIMARY KEY (USER_ID));
+SELECT * FROM USERS;
+SELECT * FROM PRODUCT;
+SELECT * FROM ORDERS;
+SELECT * FROM ORDER_ITEMS;
 
-Table created.
+ COMMIT;
 
-SQL> DESCRIBE USERS;
- Name                                      Null?    Type
- ----------------------------------------- -------- ----------------------------
- USER_ID                                   NOT NULL NUMBER(30)
- USER_NAME                                          VARCHAR2(80)
- ADDRESS                                            VARCHAR2(90)
- PHONE                                              VARCHAR2(80)
- POSTAL_CODE                                        NUMBER(30)
- COUNTRY                                            VARCHAR2(50)
- CITY                                               VARCHAR2(50)
+Commit complete.
 
-SQL> CREATE TABLE PRODUCT (
-  2  PRODUCT_ID NUMBER(30),
-  3  PRODUCT_NAME VARCHAR2(80),
-  4  PRODUCT_PRICE NUMBER(10,4),
-  5  PRODUCT_QUANTITY NUMBER(4),
-  6  PRIMARY KEY (PRODUCT_ID));
 
-Table created.
-
-SQL> DESCRIBE PRODUCT;
- Name                                      Null?    Type
- ----------------------------------------- -------- ----------------------------
- PRODUCT_ID                                NOT NULL NUMBER(30)
- PRODUCT_NAME                                       VARCHAR2(80)
- PRODUCT_PRICE                                      NUMBER(10,4)
- PRODUCT_QUANTITY                                   NUMBER(4)
-
-SQL> CREATE TABLE ORDERS (
-  2  ORDER_ID NUMBER(30),
-  3  USER_ID NUMBER(30),
-  4  PRODUCT_ID NUMBER(30),
-  5  ORDER_DATE DATE,
-  6  DELIVERY_DATE DATE NOT NULL,
-  7  CONSTRAINT CHECK_DATE CHECK (ORDER_DATE < DELIVERY_DATE),
-  8  STATUS VARCHAR2(50) CHECK (STATUS IN ('PENDING','SHIPPING','DELIVERED')),
-  9  PRIMARY KEY (ORDER_ID),
- 10  FOREIGN KEY (USER_ID) REFERENCES USERS(USER_ID),
- 11  FOREIGN KEY (PRODUCT_ID) REFERENCES PRODUCT(PRODUCT_ID));
-
-Table created.
-
-SQL> DESCRIBE ORDERS;
- Name                                      Null?    Type
- ----------------------------------------- -------- ----------------------------
- ORDER_ID                                  NOT NULL NUMBER(30)
- USER_ID                                            NUMBER(30)
- PRODUCT_ID                                         NUMBER(30)
- ORDER_DATE                                         DATE
- DELIVERY_DATE                             NOT NULL DATE
- STATUS                                             VARCHAR2(50)
-
-SQL> CREATE TABLE ORDER_ITEMS (
-  2  ORDER_ITEM_ID NUMBER(30),
-  3  ORDER_ID NUMBER(30),
-  4  PRODUCT_ID NUMBER(30),
-  5  QUANTITY NUMBER(30),
-  6  TOTAL_PRICE NUMBER(30) NOT NULL,
-  7  PRIMARY KEY (ORDER_ITEM_ID),
-  8  FOREIGN KEY (PRODUCT_ID) REFERENCES PRODUCT(PRODUCT_ID));
-
-Table created.
-
-SQL> DESCRIBE ORDER_ITEMS;
- Name                                      Null?    Type
- ----------------------------------------- -------- ----------------------------
- ORDER_ITEM_ID                             NOT NULL NUMBER(30)
- ORDER_ID                                           NUMBER(30)
- PRODUCT_ID                                         NUMBER(30)
- QUANTITY                                           NUMBER(30)
- TOTAL_PRICE                               NOT NULL NUMBER(30)
-
-SQL> SPOOL OFF
+ SPOOL OFF

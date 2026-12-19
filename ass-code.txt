@@ -1,0 +1,103 @@
+sum---
+
+
+sum db 0     ; a sum variable
+
+mov dl, 1h  ; assign bl register with 0 for loop values
+mov bl, 0h     ; assign bl register with 0
+mov cx, 5
+
+l1:
+    add bl, dl    
+    add dl, 2    
+    loop l1
+
+mov sum, bl         ; move the value of bl to sum
+
+hlt
+
+
+
+------sum5
+
+sum dw 0     ; a sum variable
+
+mov dx, 1h  ; assign bl register with 0 for loop values
+mov bx, 0h     ; assign bl register with 0
+mov cx, 6
+
+l1:
+    add bx, dx   
+
+    add dx, 5         ;increase value by 5
+    loop l1
+
+mov sum, bx         ; move the value of bl to sum
+
+hlt
+
+---fibonacci
+
+
+mov ax, 0       ; first number
+mov dx, 1h      ; second number
+mov bx, 0h      ; used to hold the next number
+mov cx, 6       ; loop 6 times
+
+l1:
+    add sum, dx ; add current number to sum
+    mov bx, ax  ; copy first number to bx
+    add bx, dx  ; add second number to bx (next Fibonacci number)
+    mov ax, dx  ; shift second number to first
+    mov dx, bx  ; shift next number to second
+    loop l1
+
+hlt             ; stop program
+
+sum dw 0        ; variable goes at the bottom so CPU doesn't execute it
+
+
+-----compare and swap
+mov ax, 5
+mov bx, 2
+
+cmp ax, bx 
+jle no_swap
+
+
+xchg ax, bx
+
+
+no_swap:
+mov dl, 'S'
+call print_char    ; just to show program finished
+
+
+print_char proc
+    mov ah, 02h
+    int 21h
+    ret
+print_char endp
+
+
+
+---compare if zero
+
+mov ax, 0        ; Put value 0 into AX
+
+cmp ax, 1        ; Compare AX with 0
+je zero_label    ; If AX == 0, jump to zero_label
+
+; ---- If AX is NOT zero, this part will execute ----
+mov ah, 02h      ; DOS print character function
+mov dl, 'N'      ; Print 'N' (Not zero)
+int 21h
+jmp exit         ; Skip the zero_label part
+
+; ---- If AX IS zero, execution jumps here ----
+zero_label:
+mov ah, 02h      ; DOS print character
+mov dl, 'Z'      ; Print 'Z' (Zero)
+int 21h
+
+exit:            ; Program continues here after printing
